@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring and search · YARGE docs</title>
+<meta name="description" content="Browse every archive in your GTA V or RDR2 install, search by name or hash, preview and extract files.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/exploring/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="Exploring and search · YARGE docs">
+<meta property="og:description" content="Browse every archive in your GTA V or RDR2 install, search by name or hash, preview and extract files.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/exploring/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exploring and search · YARGE docs">
+<meta name="twitter:description" content="Browse every archive in your GTA V or RDR2 install, search by name or hash, preview and extract files.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/" aria-current="page">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <!-- DISCORD_INVITE: fill in the invite in DISCORD below -->
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/" aria-current="page">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/">World view</a></li>
+        <li><a href="/yarge/docs/editing/">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>Exploring and search</h1>
+    <p class="lead">The archive tree shows the whole install as one tree, archives inside archives, and it stays responsive while it works.</p>
+
+    <h2 id="tree">The archive tree</h2>
+    <p>Open an install and the tree lists every archive the game has, including the ones nested inside other archives and every DLC pack. Expand anything to look inside. Long jobs (opening the install, indexing it, searching) run in the background, so the window never freezes while they do.</p>
+    <p>YARGE recognises files by what's inside them, not just their extension.</p>
+
+    <h2 id="search">Search</h2>
+    <p>Type in the search box above the tree to find files by <strong>name</strong> across the whole install. You can also search by <strong>JOAAT hash</strong>, the number the game uses in place of many names. Select a result to reveal it in the tree and preview it.</p>
+    <p>Where the same file exists in several places (the base game and an update, say), search lists each copy. The one the game actually loads is the one you can edit; the Inspector tells you when you're looking at a copy that another overrides.</p>
+
+    <h2 id="preview">Preview</h2>
+    <ul>
+      <li><strong>Text and hex</strong> for anything.</li>
+      <li><strong>Textures</strong> (<code>.ytd</code>) with PNG export. A texture dictionary has no shape of its own, so it's shown on a stand-in model: a ped for a ped's textures, a weapon for a weapon's, an object for the rest. Change the stand-in with the picker over the viewport, or for good in <span class="menu">File ▸ Preferences… ▸ Preview stand-ins</span>.</li>
+      <li><strong>3D models</strong>: drawables, fragments and assembled peds, textured, with a bone tree and skeleton overlay.</li>
+      <li><strong>Animation clips</strong>, <strong>script</strong> disassembly, and <strong>audio</strong> (<code>.awc</code>), with playback for single-channel streams.</li>
+      <li><strong>Routes and vehicle recordings</strong> (<code>.ywr</code>, <code>.yvr</code>), drawn on the game's own minimap and played back in the world view.</li>
+    </ul>
+    <figure>
+  <a class="shot" href="/yarge/img/model-viewer.webp"><img src="/yarge/img/model-viewer.webp" alt="A textured model in the preview pane with its bone tree listed beside it." width="1600" height="900" loading="lazy" decoding="async"></a>
+</figure>
+
+    <h2 id="extract">Extract</h2>
+    <p>Extract a single <strong>file</strong> or a whole <strong>folder</strong> to anywhere on disk. Extraction only reads the archive.</p>
+
+    <h2 id="file-types">Teaching YARGE a format</h2>
+    <p>If a file only shows as hex, press <strong>Add type…</strong> on its preview, or open <span class="menu">File ▸ Preferences… ▸ File types</span> to see and change every type you've added.</p>
+
+    <h2 id="open-rpf">Opening a single archive</h2>
+    <p><span class="menu">File ▸ Open .rpf…</span> opens one archive on its own, for example a <code>dlc.rpf</code> you packed with YARGE. Close it again from the tree when you're done.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/keys/"><span>Previous</span>Keys</a><a href="/yarge/docs/world-view/" style="text-align:right"><span>Next</span>World view</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>

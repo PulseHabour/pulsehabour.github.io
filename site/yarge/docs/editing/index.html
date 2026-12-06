@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing and mods/ · YARGE docs</title>
+<meta name="description" content="What YARGE can edit in v0.9, how edits are packed into mods/, and how to load the result in the game.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/editing/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="Editing and mods/ · YARGE docs">
+<meta property="og:description" content="What YARGE can edit in v0.9, how edits are packed into mods/, and how to load the result in the game.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/editing/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Editing and mods/ · YARGE docs">
+<meta name="twitter:description" content="What YARGE can edit in v0.9, how edits are packed into mods/, and how to load the result in the game.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/" aria-current="page">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <!-- DISCORD_INVITE: fill in the invite in DISCORD below -->
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/">World view</a></li>
+        <li><a href="/yarge/docs/editing/" aria-current="page">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>Editing and mods/</h1>
+    <p class="lead">Edit, undo, pack. Everything you change is written as new files in a mods folder of YARGE's own, never into the game.</p>
+
+    <h2 id="what">What you can edit in v0.9</h2>
+    <p>On GTA V (Legacy and Enhanced):</p>
+    <ul>
+      <li><strong>Map placements</strong> (<code>.ymap</code>): in the world view, move, rotate or scale a placement, add one by archetype name, or delete one.</li>
+      <li><strong>Audio</strong> (<code>.awc</code>): replace a stream with a 16-bit PCM WAV, from the audio pane.</li>
+      <li><strong>Textures</strong> (<code>.ytd</code>): replace a texture with a DDS of the same format, size and mip count, from the texture pane.</li>
+      <li><strong>Archetypes</strong> (<code>.ytyp</code>): LOD distance, HD texture distance and bounding box, in the Inspector.</li>
+      <li><strong>Traffic paths</strong> (<code>.ynd</code>): move a path node, or switch one off, in the Inspector.</li>
+      <li><strong>Routes</strong> (<code>.ywr</code>) and <strong>vehicle recordings</strong> (<code>.yvr</code>): points and frames, in the Inspector.</li>
+      <li><strong>Train tracks</strong>: move a node or change its flags, in the world view.</li>
+      <li><strong>Water</strong> (<code>water.xml</code>): a water quad's values. Quads can't be added or removed yet.</li>
+      <li><strong>Water tuning</strong> (<code>watertune.xml</code>): any of its values.</li>
+      <li><strong>Time cycle</strong>: the weather keyframe values, one sample at a time.</li>
+      <li><strong>Shader values</strong> (<code>.ydr</code>): a model's shader parameters. Models inside a <code>.ydd</code> or <code>.yft</code> can't be edited yet.</li>
+      <li><strong>Particle effects</strong> (<code>.ypt</code>): keyframe times and values, where the game reads the library from one place. Where the game has several equal copies, the Inspector says it can't tell which one the game reads, rather than guess.</li>
+    </ul>
+    <p>Everything else, and everything in RDR2 for now, can be viewed and extracted but not changed.</p>
+    <figure>
+  <a class="shot" href="/yarge/img/inspector.webp"><img src="/yarge/img/inspector.webp" alt="The Inspector showing editable values for a selected GTA V file." width="1600" height="900" loading="lazy" decoding="async"></a>
+</figure>
+
+    <h2 id="undo">One undo history</h2>
+    <p>Every edit is one step on a single history. <span class="menu">Edit ▸ Undo</span> takes back the last edit, whichever panel you made it in, and dragging a value or a gizmo counts as one step, not hundreds.</p>
+
+    <h2 id="pack">Packing into mods/</h2>
+    <p><span class="menu">File ▸ Pack changes into mods…</span> shows you what will be written and where, then writes everything you edited into YARGE's mods folder:</p>
+    <ul>
+      <li>By default that's one folder per install under <code>%LOCALAPPDATA%\YARGE\mods</code>, or the project's own <code>mods</code> folder if you've saved a project. You can choose another, but <strong>it can never be inside the game folder</strong>.</li>
+      <li>Files are laid out the way the game lays them out.</li>
+      <li>Most edits go into a new <code>.rpf</code> archive, encrypted like the game's own when your keys are loaded.</li>
+      <li>Train tracks, water, water tuning and the time cycle are written as loose files, because the game opens them by a fixed path.</li>
+      <li>The archive YARGE read from is never opened for writing. A pack YARGE made earlier is rebuilt into a new file that replaces it in one step.</li>
+    </ul>
+    <figure>
+  <a class="shot" href="/yarge/img/pack.webp"><img src="/yarge/img/pack.webp" alt="The Pack changes into mods form listing each edited file and the path it will be written to." width="1600" height="900" loading="lazy" decoding="async"></a>
+</figure>
+
+    <h2 id="install">Using your edits in the game</h2>
+    <p><strong>YARGE installs nothing into your game.</strong> To use your edits:</p>
+    <ol>
+      <li>Open the mods folder YARGE packed into. The banner after a pack names it.</li>
+      <li>Copy its contents into your game's own <code>mods</code> folder, keeping the folder structure.</li>
+      <li>Run the game with the mod loader you already use. The game doesn't load <code>mods</code> on its own.</li>
+      <li>If a new pack needs a line in the game's DLC list, the <strong>Problems</strong> panel says so and gives you the exact line.</li>
+    </ol>
+    <div class="note"><p>Single-player and Cfx.re-platform (FiveM, RedM) only. Never use modified files in GTA Online.</p></div>
+
+    <h2 id="oiv">Importing an OpenIV package</h2>
+    <p><span class="menu">File ▸ Import OpenIV package (.oiv)…</span> reads a package and rebuilds every archive it names into the same mods folder, with the package's files in it. The game's own copies are read and never written. A package that edits XML inside an archive, or needs an archive your install doesn't have, is reported in Problems instead of being half-installed.</p>
+
+    <h2 id="projects">Projects and recovery</h2>
+    <p><span class="menu">File ▸ Save project</span> keeps your work as a folder you can reopen with <span class="menu">File ▸ Open project…</span>. If YARGE closes unexpectedly while you have unsaved changes, it offers a recovery copy the next time it starts.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/world-view/"><span>Previous</span>World view</a><a href="/yarge/docs/troubleshooting/" style="text-align:right"><span>Next</span>Troubleshooting and FAQ</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>

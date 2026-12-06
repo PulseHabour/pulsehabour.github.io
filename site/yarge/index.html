@@ -3,70 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YARGE — an RPF explorer and world editor for RAGE-engine games</title>
-<meta name="description" content="YARGE is a cross-platform RPF explorer and world editor for RAGE-engine games, built clean-room from public format specifications. Pre-alpha.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="stylesheet" href="/assets/page.css">
+<title>YARGE: explore and mod GTA V and RDR2, safely</title>
+<meta name="description" content="YARGE is an archive explorer, 3D world viewer and mod editor for GTA V Legacy, GTA V Enhanced and Red Dead Redemption 2. It never modifies your install: edits are written only to mods/.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="YARGE: explore and mod GTA V and RDR2, safely">
+<meta property="og:description" content="YARGE is an archive explorer, 3D world viewer and mod editor for GTA V Legacy, GTA V Enhanced and Red Dead Redemption 2. It never modifies your install: edits are written only to mods/.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YARGE: explore and mod GTA V and RDR2, safely">
+<meta name="twitter:description" content="YARGE is an archive explorer, 3D world viewer and mod editor for GTA V Legacy, GTA V Enhanced and Red Dead Redemption 2. It never modifies your install: edits are written only to mods/.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
 </head>
 <body>
-
-<header class="hero">
-  <svg class="mesh" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="90"/></filter></defs>
-    <g filter="url(#soft)">
-      <ellipse cx="110" cy="110" rx="300" ry="160" fill="var(--mesh-1)"/>
-      <ellipse cx="420" cy="60" rx="290" ry="140" fill="var(--mesh-2)"/>
-      <ellipse cx="700" cy="105" rx="300" ry="150" fill="var(--mesh-3)"/>
-      <ellipse cx="960" cy="60" rx="270" ry="140" fill="var(--mesh-4)"/>
-      <ellipse cx="1180" cy="140" rx="240" ry="130" fill="var(--mesh-5)"/>
-    </g>
-  </svg>
-
-  <div class="shell">
-    <nav class="nav">
-      <a class="wordmark" href="/"><img class="avatar" src="/assets/avatar.jpg" alt="" width="30" height="30"><span>PulseHabour</span></a>
-      <a class="btn btn-primary" href="https://github.com/PulseHabour">GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <!-- DISCORD_INVITE: fill in the invite in DISCORD below -->
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
     </nav>
-
-    <div class="page-head">
-      <h1>YARGE</h1>
-      <p class="lead">Yet Another RAGE Editor &mdash; a cross-platform RPF explorer and world editor for RAGE-engine games, built to stay responsive on archives that make other tools hang.</p>
-      <p class="updated">Pre-alpha &middot; no public build yet</p>
-    </div>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
   </div>
 </header>
 
-<main class="shell">
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow">Yet Another RAGE Editor &middot; v0.9</p>
+    <h1 id="hero-title">Take the game apart.<br>Leave your install alone.</h1>
+    <p class="pitch">Browse, search and view everything in GTA V and Red Dead Redemption 2, fly through the world in 3D, and edit GTA V maps, audio, textures and more. Every change is written to <code>mods/</code>, never to your game files.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download for Windows</a>
+      <a class="btn btn-ghost" href="/yarge/docs/getting-started/">Read the guide</a>
+    </div>
+    <p class="fine">Windows 10 or 11, 64-bit &middot; no installer, just unzip and run</p>
+    <div class="hero-shot">
+<figure>
+  <a class="shot" href="/yarge/img/world-gta5.webp"><img src="/yarge/img/world-gta5.webp" alt="YARGE&#x27;s world view showing a textured stretch of the GTA V map, with the archive tree on the left and the selection panel on the right." width="1600" height="900" fetchpriority="high" decoding="async"></a>
+</figure>
+    </div>
+  </div>
+</section>
 
-<div class="warn">
-  <p><strong>This is not released.</strong> YARGE is in pre-alpha, with the first milestone &mdash; mount, browse, preview, extract &mdash; still in progress. There is no download and no public repository. The <a href="https://discord.gg/H3aQQ7VCaY">Discord</a> is where progress gets posted.</p>
-</div>
+<section class="band band-alt" aria-labelledby="safe-title">
+  <div class="wrap">
+    <h2 id="safe-title">Why it's safe</h2>
+    <p class="intro">YARGE is built so that it cannot damage your game, not just so that it tries not to.</p>
+    <ul class="safe">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><strong>Never modifies your install</strong><span>It never opens one of your game's archives for writing. Not with a warning, not with a backup.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg><strong>Writes only to <code>mods/</code></strong><span>Edits are packed as new files in a mods folder of YARGE's own. You copy them into the game when you choose.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5a15 15 0 0 1 11.3 3.8M5 12.6a10 10 0 0 1 5.2-2.5M15 10.4a10 10 0 0 1 4 2.2M8.5 16.2a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/><path d="M3 3l18 18"/></svg><strong>Works offline</strong><span>No account, no sign-in, no telemetry. Everything happens on your machine.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7H9a5 5 0 0 1-4-2l-2-3a1.8 1.8 0 0 1 2.8-2.2L9 14"/></svg><strong>Online only when you press a button</strong><span>Two buttons reach the internet: <em>Check for updates</em> and <em>Native names</em>. Nothing runs at launch. <a href="/yarge/docs/privacy/">Details</a></span></li>
+    </ul>
+  </div>
+</section>
 
-<h2>The explorer that never freezes</h2>
-<p>A RAGE game install is a tree of nested archives holding hundreds of thousands of entries. Existing tools can read it, but they tend to do that work on the interface thread, so the window locks up for seconds at a time on anything large.</p>
-<p>The first release goal is narrow and deliberately unglamorous: mount an install, browse the entire virtual archive tree instantly, search it by name or hash, and preview or extract anything &mdash; with every long operation off the UI thread. Deep editors come later. A search that returns immediately, on an archive that normally stalls, is the whole demo.</p>
+<section class="band" aria-labelledby="games-title">
+  <div class="wrap">
+    <h2 id="games-title">One tool, three games</h2>
+    <p class="intro">The explorer and the 3D viewers work on all three. In v0.9 the editors are GTA V only; RDR2 editing comes with v1.</p>
+    <div class="games">
+      <article class="game">
+        <span class="tag tag-edit">Explore &middot; view &middot; edit</span>
+        <h3>GTA V Legacy</h3>
+        <ul>
+          <li>Browse every archive, search by name or hash, preview and extract</li>
+          <li>Textured 3D models, peds and the streaming world view</li>
+          <li>Edit map placements in the world: move, rotate, scale, add, delete</li>
+          <li>Replace audio and textures; tune archetypes, traffic paths, routes and recordings</li>
+          <li>Edit train tracks, water, water tuning, time cycle, shader values and particle keyframes</li>
+        </ul>
+      </article>
+      <article class="game">
+        <span class="tag tag-edit">Explore &middot; view &middot; edit</span>
+        <h3>GTA V Enhanced</h3>
+        <ul>
+          <li>Opens exactly like a Legacy install</li>
+          <li>The same explorer, search, model viewer and world view</li>
+          <li>The same editors, packed into <code>mods/</code> the same way</li>
+          <li>Import OpenIV packages (<code>.oiv</code>) into <code>mods/</code> without touching the game</li>
+        </ul>
+      </article>
+      <article class="game">
+        <span class="tag tag-view">Explore &middot; view</span>
+        <h3>Red Dead Redemption 2</h3>
+        <ul>
+          <li>Browse and search the whole install, preview and extract files</li>
+          <li>3D models, textures and the streaming world view</li>
+          <li>Walkable nav mesh overlay around the camera</li>
+          <li>Editing arrives in v1</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2>Files that describe themselves</h2>
-<p>YARGE identifies files by the markup inside them rather than trusting the extension, which is what makes a tree of unknown blobs browsable in the first place. Anything it does not recognise can be taught to it from the <strong>File types</strong> form, so an unfamiliar format is a definition to fill in rather than a wall.</p>
+<section class="band band-alt" aria-labelledby="tour-title">
+  <div class="wrap">
+    <h2 id="tour-title">A quick look</h2>
+    <p class="intro">One window of docked panels, one undo history across all of them, and a project you can save and reopen.</p>
+    <div class="gallery">
+<figure>
+  <a class="shot" href="/yarge/img/explorer.webp"><img src="/yarge/img/explorer.webp" alt="The archive explorer: a tree of the game&#x27;s archives with a file selected and its preview beside it." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>The explorer: the whole install as one tree, searchable by name or hash.</figcaption>
+</figure>
+<figure>
+  <a class="shot" href="/yarge/img/model-viewer.webp"><img src="/yarge/img/model-viewer.webp" alt="A textured 3D model in YARGE&#x27;s model viewer, with the skeleton overlay turned on." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>Models, fragments and peds, textured, with a bone tree.</figcaption>
+</figure>
+<figure>
+  <a class="shot" href="/yarge/img/world-rdr2.webp"><img src="/yarge/img/world-rdr2.webp" alt="The world view showing a stretch of the Red Dead Redemption 2 map." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>Red Dead Redemption 2 in the world view.</figcaption>
+</figure>
+<figure>
+  <a class="shot" href="/yarge/img/editing.webp"><img src="/yarge/img/editing.webp" alt="A map placement selected in the world view with the move gizmo on it, and its values in the selection panel." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>Pick a placement, drag the gizmo, undo with Ctrl+Z.</figcaption>
+</figure>
+<figure>
+  <a class="shot" href="/yarge/img/inspector.webp"><img src="/yarge/img/inspector.webp" alt="The Inspector panel editing a GTA V file&#x27;s values in a property grid." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>The Inspector edits archetypes, paths, water, weather and more.</figcaption>
+</figure>
+<figure>
+  <a class="shot" href="/yarge/img/pack.webp"><img src="/yarge/img/pack.webp" alt="The Pack changes into mods form listing the edited files and where each one will be written." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <figcaption>Pack writes everything you edited into mods/, and shows you where first.</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
 
-<h2>Viewing the world</h2>
-<p>Beyond the explorer, <strong>View world</strong> opens a first slice of the map: every archetype definition in the install read into a single table, every placement resolved against it, and the geometry near a free-flying camera streamed in and out under a memory budget.</p>
-<p>It is honest about being early. The view is untextured, it draws only what the archetype table manages to resolve, and it states on screen how much of the install that actually represents rather than quietly showing you a partial world.</p>
-
-<h2>Your install, your keys</h2>
-<p>YARGE reads the keys it needs from your own game installation, at runtime. It ships no game assets, no keys, and no trade dress, and it is intended for single-player and Cfx.re-platform content.</p>
-
-<h2>Platforms</h2>
-<p>Windows and macOS.</p>
-
-<h2>Following along</h2>
-<p>Progress, screenshots, and eventually a beta go to the <a href="https://discord.gg/H3aQQ7VCaY">Discord</a>. There is nothing to install yet.</p>
-
-<footer>
-  <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer.</p>
-</footer>
-
+<section class="band" aria-labelledby="start-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="start-title">Up and running in three steps</h2>
+      <ol>
+        <li><strong>Download and unzip</strong> into a folder of your own, not inside the game folder.</li>
+        <li><strong>Run <code>Yarge.App.exe</code></strong> and open your game folder.</li>
+        <li><strong>Load your key bundle</strong>, made once from your own copy of the game. <a href="/yarge/docs/keys/">How keys work</a></li>
+      </ol>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download v0.9</a>
+        <a class="btn btn-ghost" href="/yarge/docs/getting-started/">Getting started</a>
+      </div>
+    </div>
+    <div>
+      <h2>Help and community</h2>
+      <ul class="list-plain">
+        <li><a href="/yarge/docs/troubleshooting/#faq">FAQ</a>: the questions people ask first</li>
+        <li><a href="/yarge/docs/troubleshooting/#known-issues">Known issues in v0.9</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a>: exactly when YARGE goes online</li>
+        <li><!-- DISCORD_INVITE --><a href="https://discord.gg/DISCORD_INVITE">Discord</a>: questions, bug reports and screenshots</li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
 </body>
 </html>

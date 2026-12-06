@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ · YARGE docs</title>
+<meta name="description" content="Fixes for common YARGE problems, the FAQ, and the known issues in v0.9.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/troubleshooting/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="Troubleshooting and FAQ · YARGE docs">
+<meta property="og:description" content="Fixes for common YARGE problems, the FAQ, and the known issues in v0.9.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/troubleshooting/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting and FAQ · YARGE docs">
+<meta name="twitter:description" content="Fixes for common YARGE problems, the FAQ, and the known issues in v0.9.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq" aria-current="page">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <!-- DISCORD_INVITE: fill in the invite in DISCORD below -->
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/">World view</a></li>
+        <li><a href="/yarge/docs/editing/">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/" aria-current="page">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>Troubleshooting and FAQ</h1>
+    <p class="lead">Start with the <strong>Problems</strong> panel: anything YARGE couldn't read or write is listed there, with the reason.</p>
+
+    <h2 id="troubleshooting">Common problems</h2>
+    <h3>Most of the install says it can't be read</h3>
+    <p>No key bundle is loaded for this install. Open the install, then <span class="menu">File ▸ Key bundle…</span>. See <a href="/yarge/docs/keys/">Keys</a>.</p>
+    <h3>Key bundle… is greyed out</h3>
+    <p>Open the install first. The bundle is checked against it.</p>
+    <h3>RDR2 says the Oodle library is missing</h3>
+    <p>YARGE uses the game's own <code>oo2core_*_win64.dll</code> from the game folder. Verify the game files in your launcher, then reopen the install.</p>
+    <h3>Windows won't run Yarge.App.exe</h3>
+    <p>On a SmartScreen prompt, choose <strong>More info ▸ Run anyway</strong>. Make sure you ran it from the unzipped folder, not from inside the zip.</p>
+    <h3>Pack reports "1 failed"</h3>
+    <p>The packed <code>dlc.rpf</code> is open in YARGE, which stops YARGE writing it. Close that archive in the tree, then pack again.</p>
+    <h3>My edits don't appear in the game</h3>
+    <p>Copy the mods folder's contents into the game's <code>mods</code> folder and use a mod loader. See <a href="/yarge/docs/editing/#install">Using your edits in the game</a>.</p>
+    <h3>It crashed</h3>
+    <p><span class="menu">Help ▸ Open log folder…</span> opens the folder with <code>yarge.log</code>. Attach it when you report the problem on <!-- DISCORD_INVITE --><a href="https://discord.gg/DISCORD_INVITE">Discord</a>. If you had unsaved changes, YARGE offers a recovery copy on its next start.</p>
+
+    <h2 id="known-issues">Known issues in v0.9</h2>
+    <ul>
+      <li>Audio (<code>.awc</code>), particle (<code>.ypt</code>) and traffic path (<code>.ynd</code>) edits are packed into the mod's <code>dlc.rpf</code>. It isn't yet confirmed that the game loads them from there.</li>
+      <li>After you pack, water, water tuning, time cycle and train track edits still show as unsaved, and each later pack writes them again. This is harmless: the content is the same.</li>
+      <li>When a pack holds only those loose files, the Pack form still shows a <code>dlc.rpf</code> path and a DLC list line. Neither is written; only the loose files are.</li>
+      <li>Pack reports "1 failed" if the packed <code>dlc.rpf</code> is open in YARGE. Close it, then pack again.</li>
+      <li>While train lines are shown, a click in the world view can select a train node far from the cursor. Hide train lines to select roads and props.</li>
+      <li>A file you've already packed can't be opened for editing again from the archive tree or search. Open the packed <code>dlc.rpf</code> with <span class="menu">File ▸ Open .rpf…</span> instead.</li>
+      <li>A <code>.ypt</code> inside an archive opened with <span class="menu">File ▸ Open .rpf…</span> shows nothing in the Inspector.</li>
+      <li>After <span class="menu">File ▸ Open project…</span>, a <code>watertune.xml</code> already showing in the Inspector keeps saying "Indexing the install…". Select it again to refresh it.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <details><summary>Will YARGE modify my game files?</summary><div><p>No. YARGE never opens an archive of your install for writing: not behind a warning, not with a backup taken first. Anything it writes goes into its own mods folder, which can never be inside the game folder.</p></div></details>
+    <details><summary>Why can most of my install not be read?</summary><div><p>The archives are encrypted and YARGE ships no keys. Until a key bundle is loaded, the archive tree says so and most entries can't be opened. See <a href="/yarge/docs/keys/">Keys</a>.</p></div></details>
+    <details><summary>Why is File ▸ Key bundle… greyed out?</summary><div><p>A bundle is checked against the open install, so there's nothing to check it against until an install is open. Open the install first.</p></div></details>
+    <details><summary>Does it open GTA V Enhanced? RDR2?</summary><div><p>Both. An Enhanced install opens the same way a Legacy one does. RDR2 needs its own bundle, made with File ▸ Export RDR2 keys…; without it only <code>shaders_x64.rpf</code> can be read.</p></div></details>
+    <details><summary>Can I edit RDR2 files?</summary><div><p>Not in v0.9. You can explore RDR2 and fly its world, but not pack changes for it. RDR2 editing is planned for v1.</p></div></details>
+    <details><summary>Where does YARGE keep its files?</summary><div><p>In a <code>YARGE</code> folder under <code>%LOCALAPPDATA%</code>: the key cache, logs, settings, and the default mods folder. Nothing is written into the game folder.</p></div></details>
+    <details><summary>I packed my edits. Why doesn&#x27;t the game show them?</summary><div><p>YARGE writes to its own mods folder and installs nothing. Copy that folder's contents into the game's <code>mods</code> folder and run the game with a mod loader. If the pack needs a DLC list line, the Problems panel gives it to you. See <a href="/yarge/docs/editing/#install">Using your edits in the game</a>.</p></div></details>
+    <details><summary>Can YARGE install an OpenIV package (.oiv)?</summary><div><p>Yes, into its mods folder: File ▸ Import OpenIV package (.oiv)…. The result loads through a mod loader, like any other pack.</p></div></details>
+    <details><summary>A file only shows as hex. How do I teach YARGE its format?</summary><div><p>Press <strong>Add type…</strong> on the file's preview, or open File ▸ Preferences… ▸ File types.</p></div></details>
+    <details><summary>Why is a texture dictionary drawn on a model?</summary><div><p>A texture dictionary has no shape of its own, so it's shown on a stand-in: a ped, a weapon or an object. Change it with the picker over the viewport, or in File ▸ Preferences… ▸ Preview stand-ins.</p></div></details>
+    <details><summary>Why does the world view say how much of the install it draws?</summary><div><p>It draws only what it can resolve from the install's map files, and says so on screen rather than letting a gap pass for the whole map.</p></div></details>
+    <details><summary>How do I click something behind a big map chunk?</summary><div><p>Use the world view's <strong>Select</strong> menu: untick a kind to click past it. Unticking Entities is how you reach a train node or a road under a large chunk of map.</p></div></details>
+    <details><summary>Why doesn&#x27;t the field of view match my game&#x27;s FOV?</summary><div><p>The slider is the vertical angle; a game's "FOV 90" is the horizontal one, about 59 vertical on a 16:9 window.</p></div></details>
+    <details><summary>Does YARGE connect to the internet?</summary><div><p>Only when you press the button on one of two forms: Help ▸ Check for updates… and File ▸ Native names…. See <a href="/yarge/docs/privacy/">Privacy</a>.</p></div></details>
+    <details><summary>YARGE crashed. Is there a log I can send?</summary><div><p>Yes. Unhandled errors are written to <code>yarge.log</code> in YARGE's logs folder; Help ▸ Open log folder… shows it. It's never sent anywhere. Attach it yourself if you report the crash. It's capped at two files of 512 KB.</p></div></details>
+    <details><summary>Is YARGE affiliated with Rockstar Games?</summary><div><p>No. It's an unofficial fan tool, not affiliated with, endorsed by or associated with Rockstar Games, Take-Two Interactive or RAGE Multiplayer. It ships no game assets, keys or trade dress.</p></div></details>
+    <details><summary>Does YARGE contain code from other modding tools?</summary><div><p>No. It's written from scratch from documented file-format facts, checked against real game files.</p></div></details>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/editing/"><span>Previous</span>Editing and mods/</a><a href="/yarge/docs/privacy/" style="text-align:right"><span>Next</span>Privacy</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>

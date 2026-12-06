@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys · YARGE docs</title>
+<meta name="description" content="Why YARGE needs a key bundle, where it comes from, and why it never ships one.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/keys/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="Keys · YARGE docs">
+<meta property="og:description" content="Why YARGE needs a key bundle, where it comes from, and why it never ships one.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/keys/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keys · YARGE docs">
+<meta name="twitter:description" content="Why YARGE needs a key bundle, where it comes from, and why it never ships one.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/" aria-current="page">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <!-- DISCORD_INVITE: fill in the invite in DISCORD below -->
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/" aria-current="page">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/">World view</a></li>
+        <li><a href="/yarge/docs/editing/">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>Keys</h1>
+    <p class="lead">The game's archives are encrypted. YARGE reads them with keys taken from your own copy of the game, and never ships or downloads any.</p>
+
+    <h2 id="why">Why a key bundle?</h2>
+    <p>GTA V and RDR2 encrypt most of their archives. To read them, YARGE needs the game's keys. Those keys belong to the game, so <strong>YARGE ships none and downloads none</strong>. Instead you make a <em>key bundle</em> once, from your own installed copy, and YARGE reads it from then on.</p>
+    <p>Without a bundle YARGE still opens the install, but the archive tree tells you that most of it can't be read, and only unencrypted archives open.</p>
+
+    <h2 id="make">Making a bundle</h2>
+    <h3>GTA V (Legacy and Enhanced)</h3>
+    <p>The GTA V bundle is exported by a small key exporter that reads your running game. It starts the game itself with BattlEye off, reads the keys without writing anything to the game, and saves the bundle (<code>keybundle.dat</code>) straight into YARGE's cache folder, where YARGE finds it by itself next time you open the install.</p>
+    <div class="warn">
+      <!-- GTA_KEY_EXPORTER: the GTA V exporter is not in the v0.9.0 zip (only tools/rdr2-keys is). Replace this box with where users get it. -->
+      <p><strong>v0.9:</strong> the GTA V exporter isn't part of the v0.9 download yet. If you already have a bundle for your install, load it with <span class="menu">File ▸ Key bundle…</span> as below. Ask on <a href="https://discord.gg/DISCORD_INVITE">Discord</a> if you need help.</p>
+    </div>
+    <h3>Red Dead Redemption 2</h3>
+    <p>Use <span class="menu">File ▸ Export RDR2 keys…</span> in YARGE. It reads your own running game and writes an RDR2 bundle (<code>rdr2keys.dat</code>). It needs Python 3 installed. The exporter script it runs ships with YARGE, in <code>tools/rdr2-keys</code> beside the app.</p>
+    <p>Without an RDR2 bundle, only <code>shaders_x64.rpf</code> can be read, and the archive tree says so.</p>
+
+    <h2 id="load">Loading a bundle you already have</h2>
+    <ol>
+      <li>Open the install first. <span class="menu">File ▸ Key bundle…</span> is greyed out until an install is open, because a bundle is checked against the install's own key and there is nothing to check it against before then.</li>
+      <li>Choose <span class="menu">File ▸ Key bundle…</span>, or the <strong>Key bundle…</strong> button above the archive tree, and select the file.</li>
+      <li>YARGE checks the bundle against the open install. Only a bundle that matches is kept.</li>
+    </ol>
+
+    <h2 id="where">Where YARGE keeps it</h2>
+    <p>In YARGE's cache folder, <code>%LOCALAPPDATA%\YARGE\cache</code>. Nothing is ever written to your game folder. To forget a bundle, close YARGE and delete it from that folder.</p>
+
+    <h2 id="sharing">Don't share bundles</h2>
+    <p>A key bundle is made from your copy of the game, for your use. Don't post it, and don't download one from someone else. YARGE has no download link for keys on purpose.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/getting-started/"><span>Previous</span>Getting started</a><a href="/yarge/docs/exploring/" style="text-align:right"><span>Next</span>Exploring and search</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/DISCORD_INVITE">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>
