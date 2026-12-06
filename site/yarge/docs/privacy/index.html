@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · YARGE docs</title>
+<meta name="description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/privacy/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="Privacy · YARGE docs">
+<meta property="og:description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/privacy/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy · YARGE docs">
+<meta name="twitter:description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/" aria-current="page">Privacy</a>
+      <a href="https://discord.gg/et7jecPhtm">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/">World view</a></li>
+        <li><a href="/yarge/docs/editing/">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/" aria-current="page">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>Privacy</h1>
+    <p class="lead">YARGE works offline. It has no account, no sign-in and no telemetry, and it goes online only when you press one of two buttons.</p>
+
+    <h2 id="today">What v0.9 does on the network</h2>
+    <p>YARGE connects to the internet <strong>only</strong> when you press the button on one of these two forms. Neither runs at launch or on its own.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Form</th><th scope="col">What it contacts</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td><span class="menu">Help ▸ Check for updates…</span></td><td>The public <a href="https://github.com/PulseHabour/yarge-release">YARGE release page</a> on GitHub</td><td>To see whether a newer version exists</td></tr>
+        <tr><td><span class="menu">File ▸ Native names…</span></td><td>The address the form shows you, before you press it</td><td>To download a list of native names for the script pane</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Those requests go to GitHub or the address shown, which see your IP address the way any web server does. YARGE sends nothing about you, your install or your files with them.</p>
+
+    <h2 id="local">Things that stay on your machine</h2>
+    <ul>
+      <li><strong>Discord presence</strong> is <strong>off</strong> until you turn it on in <span class="menu">File ▸ Preferences…</span>. When it's on, YARGE talks only to the Discord app on your computer, which shows your friends what it's given. At the Archive and Detailed levels that includes the archive's or file's name.</li>
+      <li><strong>The agent endpoint</strong> (<span class="menu">File ▸ Agent endpoint ▸ Listen for an agent</span>) lets an AI assistant on your machine read and edit the open document. It listens on <code>127.0.0.1</code> only, needs a token, and is off at every launch.</li>
+      <li><strong>The crash log</strong> is written locally and never sent. You attach it yourself if you want to report a crash.</li>
+      <li><strong>Keys, settings, projects and packs</strong> stay in YARGE's folders on your machine.</li>
+    </ul>
+
+    <h2 id="v1">Coming in v1: opt-in crash reports and usage metrics</h2>
+    <p>v1 will add two optional ways to help improve YARGE: <strong>crash reports</strong> and <strong>usage metrics</strong>. Here's what we're committing to:</p>
+    <ul>
+      <li><strong>Off unless you turn them on.</strong> Both are opt-in. Nothing is sent unless you choose it.</li>
+      <li><strong>Not in v0.9.</strong> The version you can download today has neither.</li>
+      <li><strong>Described before you agree.</strong> When they ship, this page will list exactly what each one sends, where it goes, and how long it's kept, and it'll be updated in the same release.</li>
+      <li><strong>Easy to turn off again</strong>, in the same place you turned them on.</li>
+    </ul>
+
+    <h2 id="website">This website</h2>
+    <p>These YARGE pages load no analytics, no cookies and no third-party scripts. The site is hosted on GitHub Pages, which receives your IP address to serve the page. The wider site's policy is on the <a href="/privacy/">PulseHabour privacy page</a>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/troubleshooting/"><span>Previous</span>Troubleshooting and FAQ</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/et7jecPhtm">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>

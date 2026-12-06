@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World view · YARGE docs</title>
+<meta name="description" content="Fly through the GTA V or RDR2 map in 3D, and the keyboard and mouse controls for the world view.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/world-view/">
+<link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yarge/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yarge/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/yarge/assets/yarge.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YARGE">
+<meta property="og:title" content="World view · YARGE docs">
+<meta property="og:description" content="Fly through the GTA V or RDR2 map in 3D, and the keyboard and mouse controls for the world view.">
+<meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/world-view/">
+<meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World view · YARGE docs">
+<meta name="twitter:description" content="Fly through the GTA V or RDR2 map in 3D, and the keyboard and mouse controls for the world view.">
+<meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
+<meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/yarge/"><img src="/yarge/assets/logo.svg" alt="" width="30" height="30"><span>YARGE</span></a>
+    <nav aria-label="Main">
+      <a href="/yarge/docs/getting-started/" aria-current="page">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://discord.gg/et7jecPhtm">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/PulseHabour/yarge-release/releases/latest">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="side" aria-label="Docs">
+    <nav>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/yarge/docs/getting-started/">Getting started</a></li>
+        <li><a href="/yarge/docs/keys/">Keys</a></li>
+        <li><a href="/yarge/docs/exploring/">Exploring and search</a></li>
+        <li><a href="/yarge/docs/world-view/" aria-current="page">World view</a></li>
+        <li><a href="/yarge/docs/editing/">Editing and mods/</a></li>
+        <li><a href="/yarge/docs/troubleshooting/">Troubleshooting and FAQ</a></li>
+        <li><a href="/yarge/docs/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main" class="doc">
+    <h1>World view</h1>
+    <p class="lead">A textured, streaming 3D view of the game map, built from your install's own map files.</p>
+
+    <p>Open it from the toolbar or <span class="menu">View ▸ World view</span> once an install is open and its keys are loaded. YARGE reads every map file in the install, streams the geometry near the camera in and out within a memory budget, and tells you on screen how much of the install it is drawing.</p>
+    <figure>
+  <a class="shot" href="/yarge/img/world-gta5.webp"><img src="/yarge/img/world-gta5.webp" alt="The world view flying over the GTA V map, with the sidebar of options beside it." width="1600" height="900" loading="lazy" decoding="async"></a>
+</figure>
+
+    <h2 id="controls">Controls</h2>
+    <p>Click the view first so it has keyboard focus.</p>
+    <div class="table-scroll">
+    <table>
+      <caption class="sr-only">World view controls</caption>
+      <thead><tr><th scope="col">Do this</th><th scope="col">To</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys</td><td>Fly forward, left, back, right</td></tr>
+        <tr><td><kbd>E</kbd> or <kbd>Space</kbd> / <kbd>Q</kbd></td><td>Fly up / down</td></tr>
+        <tr><td>Hold <kbd>Shift</kbd></td><td>Fly five times faster</td></tr>
+        <tr><td>Mouse wheel</td><td>Change flying speed (the wheel doesn't zoom)</td></tr>
+        <tr><td>Drag with the left or right button</td><td>Look around; the picture follows the pointer</td></tr>
+        <tr><td>Click</td><td>Select what's under the pointer</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + click</td><td>Add to or remove from the selection</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Fly to the selection</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Clear the selection</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The right button only ever looks, so you can turn on the spot without selecting anything by accident. The toolbar's <strong>Look</strong> field sets how fast the view turns, and the field-of-view slider is the <em>vertical</em> angle: a game's "FOV 90" is about 59 here on a 16:9 window.</p>
+
+    <h3 id="edit-keys">Editing placements</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Do this</th><th scope="col">To</th></tr></thead>
+      <tbody>
+        <tr><td>Drag a gizmo handle</td><td>Move or rotate the selected placement</td></tr>
+        <tr><td><kbd>G</kbd> / <kbd>R</kbd></td><td>Switch the gizmo to Move / Rotate</td></tr>
+        <tr><td>Hold <kbd>Ctrl</kbd> while dragging</td><td>Flip snapping on or off for that drag</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Duplicate the selected placements</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Copy / paste placements (at the pointer)</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Delete the selected placement</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo, from any panel</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="show">The Show and Select menus</h2>
+    <p><strong>Show</strong> decides what's drawn. Above its line are real map content you can turn on: <strong>Scripted maps</strong> (mission interiors, wrecked and intact versions of a place, which overlap each other, so they start off) and <strong>Unlisted interior sets</strong> (switchable furniture). Below the line are diagnostics: entity bounds, train lines, car paths, path nodes, car generators and the nav mesh draw over the picture; <strong>Overdraw</strong> replaces it; <strong>LOD tint</strong> recolours it.</p>
+    <p><strong>Select</strong> decides what a click can hit. Untick a kind to click past it, for example untick Entities to reach a train node or a road under a big chunk of map. Something has to be drawn to be clicked.</p>
+    <ul>
+      <li><strong>Car generators</strong> are the outlined boxes with no car: parked-vehicle bays the game fills at run time.</li>
+      <li><strong>Nav mesh</strong> is RDR2 only: the walkable surface around the camera, drawn as a green sheet.</li>
+      <li><strong>Shadow-only geometry</strong> (in the sidebar) shows the proxies the game draws only into shadows. It's off by default because it stands slabs over the streets.</li>
+    </ul>
+
+    <h2 id="sky">Sky and water</h2>
+    <p>The sky dome, stars and moon are the game's own. The lighting, sun and clouds are YARGE's, steered by the sliders, because YARGE doesn't yet read the game's time cycle for the sky. The wave-height slider scales a guess: the game's files say which seas are rougher, not how tall the waves are.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a href="/yarge/docs/exploring/"><span>Previous</span>Exploring and search</a><a href="/yarge/docs/editing/" style="text-align:right"><span>Next</span>Editing and mods/</a></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/yarge/">YARGE</a>
+      <a href="/yarge/docs/getting-started/">Docs</a>
+      <a href="/yarge/docs/troubleshooting/#faq">FAQ</a>
+      <a href="/yarge/docs/privacy/">Privacy</a>
+      <a href="https://github.com/PulseHabour/yarge-release/releases/latest">Releases</a>
+      <a href="https://discord.gg/et7jecPhtm">Discord</a>
+      <a href="/">PulseHabour</a>
+    </nav>
+    <p>Unofficial fan tool. Not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or RAGE Multiplayer. All game trademarks belong to their owners. YARGE ships no game assets and no keys. For single-player and Cfx.re-platform (FiveM, RedM) content only, never GTA Online.</p>
+  </div>
+</footer>
+</body>
+</html>
