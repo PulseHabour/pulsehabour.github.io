@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · YARGE docs</title>
-<meta name="description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta name="description" content="Exactly when YARGE connects to the internet, what crash reports and usage statistics send, and what stays on your machine.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://pulsehabour.github.io/yarge/docs/privacy/">
 <link rel="icon" href="/yarge/assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YARGE">
 <meta property="og:title" content="Privacy · YARGE docs">
-<meta property="og:description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta property="og:description" content="Exactly when YARGE connects to the internet, what crash reports and usage statistics send, and what stays on your machine.">
 <meta property="og:url" content="https://pulsehabour.github.io/yarge/docs/privacy/">
 <meta property="og:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy · YARGE docs">
-<meta name="twitter:description" content="Exactly when YARGE connects to the internet, what it stores on your machine, and what is planned for v1.">
+<meta name="twitter:description" content="Exactly when YARGE connects to the internet, what crash reports and usage statistics send, and what stays on your machine.">
 <meta name="twitter:image" content="https://pulsehabour.github.io/yarge/assets/og.png">
 <meta name="twitter:image:alt" content="YARGE: explore and mod GTA V and Red Dead Redemption 2, without touching your install.">
 </head>
@@ -58,37 +58,51 @@
   </aside>
   <main id="main" class="doc">
     <h1>Privacy</h1>
-    <p class="lead">YARGE works offline. It has no account and no sign-in, and it goes online only when you press one of two buttons.</p>
+    <p class="lead">YARGE works offline. It has no account and no sign-in. It goes online only when you press a button, or, if you said yes, to send anonymous usage statistics.</p>
 
-    <h2 id="today">What v0.9 does on the network</h2>
-    <p>YARGE connects to the internet <strong>only</strong> when you press the button on one of these two forms. Neither runs at launch or on its own.</p>
+    <h2 id="today">When YARGE goes online</h2>
+    <p>YARGE connects to the internet in four places. The first three run only when you press their button; none runs at launch on its own.</p>
     <div class="table-scroll">
     <table>
       <thead><tr><th scope="col">Form</th><th scope="col">What it contacts</th><th scope="col">Why</th></tr></thead>
       <tbody>
         <tr><td><span class="menu">Help ▸ Check for updates…</span></td><td>The public <a href="https://github.com/PulseHabour/yarge-release">YARGE release page</a> on GitHub</td><td>To see whether a newer version exists</td></tr>
         <tr><td><span class="menu">File ▸ Native names…</span></td><td>The address the form shows you, before you press it</td><td>To download a list of native names for the script pane</td></tr>
+        <tr><td><strong>Send</strong> on the crash-report form</td><td>The developer's Sentry project</td><td>To report a crash, only if you press Send</td></tr>
+        <tr><td>Usage statistics, when YARGE closes</td><td>The developer's Sentry project</td><td>Only if you said yes to them. <a href="#usage">What is sent</a></td></tr>
       </tbody>
     </table>
     </div>
-    <p>Those requests go to GitHub or the address shown, which see your IP address the way any web server does. YARGE sends nothing about you, your install or your files with them.</p>
+    <p>Each of those servers sees your IP address the way any web server does. Update checks and native names send nothing about you, your install or your files.</p>
+
+    <h2 id="crash">Crash reports: opt-in</h2>
+    <p>If YARGE crashes, the next launch shows the report and asks whether to send it. A report holds YARGE's version, your operating system, which game you last opened, and the error with its stack trace. Nothing else.</p>
+    <ul>
+      <li>Before you see it, your user name, computer name, game and mods folders, key files and every other folder path are replaced with placeholders such as <code>&lt;user&gt;</code> and <code>&lt;path&gt;</code>. The form shows exactly the text that would be sent.</li>
+      <li>It's sent only if you press <strong>Send</strong>. <strong>Copy report</strong> puts the same text on the clipboard instead, for a GitHub issue.</li>
+      <li><span class="menu">File ▸ Preferences… ▸ Crash reports</span> sets whether YARGE asks (the default), always sends, or never asks.</li>
+    </ul>
+
+    <h2 id="usage">Usage statistics: opt-in, and separate</h2>
+    <p>The first launch asks once whether to send anonymous usage statistics. Closing the question without answering is a no, and nothing is recorded until you say yes. With a yes, YARGE counts what a session did and sends it once, when it closes. A send that fails is dropped, never kept to retry.</p>
+    <p>This is the whole of what is sent:</p>
+    <ul>
+      <li><strong>With every value:</strong> a random install id made on your computer from nothing about it, your OS and its version, which game was open (GTA V Legacy, GTA V Enhanced, RDR2 or none), and YARGE's version.</li>
+      <li><strong>One session record:</strong> when the session started and how long it lasted. This is how active users are counted.</li>
+      <li><strong>Counts:</strong> commands used (by internal command name), panels and viewers opened, files opened by extension only, mod saves, and handled errors by type name.</li>
+      <li><strong>Timings:</strong> session length, install open time, world load time, frame times and peak memory.</li>
+    </ul>
+    <p><strong>Never sent:</strong> file or folder paths, file or asset names, search text, anything you typed or anything from your project, your user or computer name, and no hardware id. Every value must be a short identifier; anything that looks like a path, a sentence or a name is refused before sending.</p>
+    <p><span class="menu">File ▸ Preferences… ▸ Usage statistics</span> turns it on or off, shows exactly what is sent, lists every batch that was sent (<code>usage-sent.log</code> in YARGE's data folder), and resets the id.</p>
 
     <h2 id="local">Things that stay on your machine</h2>
     <ul>
       <li><strong>Discord presence</strong> is <strong>off</strong> until you turn it on in <span class="menu">File ▸ Preferences…</span>. When it's on, YARGE talks only to the Discord app on your computer, which shows your friends what it's given. At the Archive and Detailed levels that includes the archive's or file's name.</li>
       <li><strong>The agent endpoint</strong> (<span class="menu">File ▸ Agent endpoint ▸ Listen for an agent</span>) lets an AI assistant on your machine read and edit the open document. It listens on <code>127.0.0.1</code> only, needs a token, and is off at every launch.</li>
-      <li><strong>The crash log</strong> is written locally and never sent. You attach it yourself if you want to report a crash.</li>
+      <li><strong>The crash log</strong> (<code>yarge.log</code>) is written locally. It's only ever sent as the crash-report form shows, and only if you press Send.</li>
       <li><strong>Keys, settings, projects and packs</strong> stay in YARGE's folders on your machine.</li>
     </ul>
 
-    <h2 id="v1">Coming in v1: opt-in crash reports and usage metrics</h2>
-    <p>v1 will add two optional ways to help improve YARGE: <strong>crash reports</strong> and <strong>usage metrics</strong>. Here's what we're committing to:</p>
-    <ul>
-      <li><strong>Off unless you turn them on.</strong> Both are opt-in. Nothing is sent unless you choose it.</li>
-      <li><strong>Not in v0.9.</strong> The version you can download today has neither.</li>
-      <li><strong>Described before you agree.</strong> When they ship, this page will list exactly what each one sends, where it goes, and how long it's kept, and it'll be updated in the same release.</li>
-      <li><strong>Easy to turn off again</strong>, in the same place you turned them on.</li>
-    </ul>
 
     <h2 id="website">This website</h2>
     <p>These YARGE pages load no analytics, no cookies and no third-party scripts. The site is hosted on GitHub Pages, which receives your IP address to serve the page. The wider site's policy is on the <a href="/privacy/">PulseHabour privacy page</a>.</p>

@@ -64,7 +64,7 @@
     <p>On GTA V (Legacy and Enhanced):</p>
     <ul>
       <li><strong>Map placements</strong> (<code>.ymap</code>): in the world view, move, rotate or scale a placement, add one by archetype name, or delete one.</li>
-      <li><strong>Audio</strong> (<code>.awc</code>): replace a stream with a 16-bit PCM WAV, from the audio pane.</li>
+      <li><strong>Audio</strong> (<code>.awc</code>): replace a stream with a 16-bit PCM WAV, from the audio pane. Pack writes it into a copy of the sound bank the game reads it from, under <code>mods/</code>. Only sounds in the base game's banks can be packed; Pack names any other and leaves it out.</li>
       <li><strong>Textures</strong> (<code>.ytd</code>): replace a texture with a DDS of the same format, size and mip count, from the texture pane.</li>
       <li><strong>Archetypes</strong> (<code>.ytyp</code>): LOD distance, HD texture distance and bounding box, in the Inspector.</li>
       <li><strong>Traffic paths</strong> (<code>.ynd</code>): move a path node, or switch one off, in the Inspector.</li>

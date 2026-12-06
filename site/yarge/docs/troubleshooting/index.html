@@ -69,23 +69,16 @@
     <p>YARGE uses the game's own <code>oo2core_*_win64.dll</code> from the game folder. Verify the game files in your launcher, then reopen the install.</p>
     <h3>Windows won't run Yarge.App.exe</h3>
     <p>On a SmartScreen prompt, choose <strong>More info ▸ Run anyway</strong>. Make sure you ran it from the unzipped folder, not from inside the zip.</p>
-    <h3>Pack reports "1 failed"</h3>
-    <p>The packed <code>dlc.rpf</code> is open in YARGE, which stops YARGE writing it. Close that archive in the tree, then pack again.</p>
     <h3>My edits don't appear in the game</h3>
     <p>Copy the mods folder's contents into the game's <code>mods</code> folder and use a mod loader. See <a href="/yarge/docs/editing/#install">Using your edits in the game</a>.</p>
     <h3>It crashed</h3>
-    <p><span class="menu">Help ▸ Open log folder…</span> opens the folder with <code>yarge.log</code>. Attach it when you report the problem on <a href="https://discord.gg/et7jecPhtm">Discord</a>. If you had unsaved changes, YARGE offers a recovery copy on its next start.</p>
+    <p>The next launch offers a crash report you can read before sending, or copy instead. <span class="menu">Help ▸ Open log folder…</span> opens the folder with <code>yarge.log</code>; attach it when you report the problem on <a href="https://discord.gg/et7jecPhtm">Discord</a>. If you had unsaved changes, YARGE offers a recovery copy on its next start.</p>
 
     <h2 id="known-issues">Known issues in v0.9</h2>
     <ul>
-      <li>Audio (<code>.awc</code>), particle (<code>.ypt</code>) and traffic path (<code>.ynd</code>) edits are packed into the mod's <code>dlc.rpf</code>. It isn't yet confirmed that the game loads them from there.</li>
-      <li>After you pack, water, water tuning, time cycle and train track edits still show as unsaved, and each later pack writes them again. This is harmless: the content is the same.</li>
-      <li>When a pack holds only those loose files, the Pack form still shows a <code>dlc.rpf</code> path and a DLC list line. Neither is written; only the loose files are.</li>
-      <li>Pack reports "1 failed" if the packed <code>dlc.rpf</code> is open in YARGE. Close it, then pack again.</li>
-      <li>While train lines are shown, a click in the world view can select a train node far from the cursor. Hide train lines to select roads and props.</li>
-      <li>A file you've already packed can't be opened for editing again from the archive tree or search. Open the packed <code>dlc.rpf</code> with <span class="menu">File ▸ Open .rpf…</span> instead.</li>
+      <li>Particle (<code>.ypt</code>) and traffic path (<code>.ynd</code>) edits are packed into the mod's <code>dlc.rpf</code>. It isn't yet confirmed that the game loads them from there.</li>
+      <li>When a pack holds only water, water tuning, time cycle or train track files, the Pack form still shows a <code>dlc.rpf</code> path and a DLC list line. Neither is written; only the loose files are.</li>
       <li>A <code>.ypt</code> inside an archive opened with <span class="menu">File ▸ Open .rpf…</span> shows nothing in the Inspector.</li>
-      <li>After <span class="menu">File ▸ Open project…</span>, a <code>watertune.xml</code> already showing in the Inspector keeps saying "Indexing the install…". Select it again to refresh it.</li>
     </ul>
 
     <h2 id="faq">FAQ</h2>
@@ -102,8 +95,8 @@
     <details><summary>Why does the world view say how much of the install it draws?</summary><div><p>It draws only what it can resolve from the install's map files, and says so on screen rather than letting a gap pass for the whole map.</p></div></details>
     <details><summary>How do I click something behind a big map chunk?</summary><div><p>Use the world view's <strong>Select</strong> menu: untick a kind to click past it. Unticking Entities is how you reach a train node or a road under a large chunk of map.</p></div></details>
     <details><summary>Why doesn&#x27;t the field of view match my game&#x27;s FOV?</summary><div><p>The slider is the vertical angle; a game's "FOV 90" is the horizontal one, about 59 vertical on a 16:9 window.</p></div></details>
-    <details><summary>Does YARGE connect to the internet?</summary><div><p>Only when you press the button on one of two forms: Help ▸ Check for updates… and File ▸ Native names…. See <a href="/yarge/docs/privacy/">Privacy</a>.</p></div></details>
-    <details><summary>YARGE crashed. Is there a log I can send?</summary><div><p>Yes. Unhandled errors are written to <code>yarge.log</code> in YARGE's logs folder; Help ▸ Open log folder… shows it. It's never sent anywhere. Attach it yourself if you report the crash. It's capped at two files of 512 KB.</p></div></details>
+    <details><summary>Does YARGE connect to the internet?</summary><div><p>In four places. Three run only when you press their button: Help ▸ Check for updates…, File ▸ Native names…, and Send on the crash-report form. The fourth is anonymous usage statistics, which are off unless you said yes when YARGE first asked. See <a href="/yarge/docs/privacy/">Privacy</a> for exactly what each one sends.</p></div></details>
+    <details><summary>YARGE crashed. Is there a log I can send?</summary><div><p>Yes. On the next launch YARGE shows the crash as a report and asks whether to send it. Your user name, computer name and folder paths are replaced with placeholders first, and the form shows exactly the text that would go. Nothing is sent unless you press <strong>Send</strong>; <strong>Copy report</strong> puts the same text on the clipboard instead. The full log is <code>yarge.log</code>, which Help ▸ Open log folder… shows.</p></div></details>
     <details><summary>Is YARGE affiliated with Rockstar Games?</summary><div><p>No. It's an unofficial fan tool, not affiliated with, endorsed by or associated with Rockstar Games, Take-Two Interactive or RAGE Multiplayer. It ships no game assets, keys or trade dress.</p></div></details>
     <details><summary>Does YARGE contain code from other modding tools?</summary><div><p>No. It's written from scratch from documented file-format facts, checked against real game files.</p></div></details>
 
