@@ -69,6 +69,8 @@
     <p>YARGE uses the game's own <code>oo2core_*_win64.dll</code> from the game folder. Verify the game files in your launcher, then reopen the install.</p>
     <h3>Windows won't run Yarge.App.exe</h3>
     <p>On a SmartScreen prompt, choose <strong>More info ▸ Run anyway</strong>. Make sure you ran it from the unzipped folder, not from inside the zip.</p>
+    <h3>macOS won't open YARGE.app</h3>
+    <p>Open <span class="menu">System Settings ▸ Privacy &amp; Security</span>, choose <strong>Open Anyway</strong> next to the message about YARGE, and confirm. macOS asks because the app isn't signed with an Apple developer ID. You only need to do this once.</p>
     <h3>My edits don't appear in the game</h3>
     <p>Copy the mods folder's contents into the game's <code>mods</code> folder and use a mod loader. See <a href="/yarge/docs/editing/#install">Using your edits in the game</a>.</p>
     <h3>It crashed</h3>
@@ -87,7 +89,7 @@
     <details><summary>Why is File ▸ Key bundle… greyed out?</summary><div><p>A bundle is checked against the open install, so there's nothing to check it against until an install is open. Open the install first.</p></div></details>
     <details><summary>Does it open GTA V Enhanced? RDR2?</summary><div><p>Both. An Enhanced install opens the same way a Legacy one does. RDR2 needs its own bundle, made with File ▸ Export RDR2 keys…; without it only <code>shaders_x64.rpf</code> can be read.</p></div></details>
     <details><summary>Can I edit RDR2 files?</summary><div><p>Not in v0.9. You can explore RDR2 and fly its world, but not pack changes for it. RDR2 editing is planned for v1.</p></div></details>
-    <details><summary>Where does YARGE keep its files?</summary><div><p>In a <code>YARGE</code> folder under <code>%LOCALAPPDATA%</code>: the key cache, logs, settings, and the default mods folder. Nothing is written into the game folder.</p></div></details>
+    <details><summary>Where does YARGE keep its files?</summary><div><p>In a <code>YARGE</code> folder under <code>%LOCALAPPDATA%</code> on Windows, or <code>~/Library/Application Support</code> on a Mac: the key cache, logs, settings, and the default mods folder. Nothing is written into the game folder.</p></div></details>
     <details><summary>I packed my edits. Why doesn&#x27;t the game show them?</summary><div><p>YARGE writes to its own mods folder and installs nothing. Copy that folder's contents into the game's <code>mods</code> folder and run the game with a mod loader. If the pack needs a DLC list line, the Problems panel gives it to you. See <a href="/yarge/docs/editing/#install">Using your edits in the game</a>.</p></div></details>
     <details><summary>Can YARGE install an OpenIV package (.oiv)?</summary><div><p>Yes, into its mods folder: File ▸ Import OpenIV package (.oiv)…. The result loads through a mod loader, like any other pack.</p></div></details>
     <details><summary>A file only shows as hex. How do I teach YARGE its format?</summary><div><p>Press <strong>Add type…</strong> on the file's preview, or open File ▸ Preferences… ▸ File types.</p></div></details>

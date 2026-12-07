@@ -62,7 +62,7 @@
 
     <h2 id="requirements">What you need</h2>
     <ul>
-      <li><strong>Windows 10 or 11, 64-bit.</strong> v0.9 is a Windows release.</li>
+      <li><strong>Windows 10 or 11, 64-bit, or a Mac with Apple silicon.</strong> There is a download for each.</li>
       <li><strong>Your own copy</strong> of GTA V Legacy, GTA V Enhanced or Red Dead Redemption 2, installed.</li>
       <li><strong>A graphics card that runs current games.</strong> The 3D views use your GPU.</li>
       <li><strong>Nothing else to install.</strong> The .NET runtime YARGE needs is inside the zip.</li>
@@ -71,11 +71,12 @@
 
     <h2 id="install">Download and unzip</h2>
     <ol>
-      <li>Download the <code>.zip</code> from the <a href="https://github.com/PulseHabour/yarge-release/releases/latest">latest release</a>.</li>
+      <li>Download the <code>.zip</code> for your system from the <a href="https://github.com/PulseHabour/yarge-release/releases/latest">latest release</a>: <code>win-x64</code> for Windows, <code>osx-arm64</code> for a Mac.</li>
       <li>Unzip it into a folder of your own, for example in <code>Documents</code> or <code>Tools</code>. <strong>Don't unzip it inside your game folder.</strong></li>
-      <li>Open the <code>YARGE-0.9.0-win-x64</code> folder that the zip extracts, and run <code>Yarge.App.exe</code>.</li>
+      <li>On Windows, open the <code>YARGE-0.9.0-win-x64</code> folder that the zip extracts, and run <code>Yarge.App.exe</code>. On a Mac, open <code>YARGE.app</code>.</li>
     </ol>
     <div class="note"><p>Windows may show a SmartScreen prompt the first time you run a downloaded program. Choose <strong>More info</strong>, check the name is <code>Yarge.App.exe</code>, then <strong>Run anyway</strong>.</p></div>
+    <div class="note"><p>On a Mac, the first time you open <code>YARGE.app</code>, macOS may say it can't check the app for malicious software, because it isn't signed with an Apple developer ID. Open <span class="menu">System Settings ▸ Privacy &amp; Security</span>, choose <strong>Open Anyway</strong>, and confirm. You only need to do this once.</p></div>
     <p>To update later, use <span class="menu">Help ▸ Check for updates…</span>. It asks the release page whether there is a newer version, and only when you choose it. Unzip a new version into a fresh folder; your settings, keys and projects live elsewhere and carry over.</p>
 
     <h2 id="open-install">Point it at your install</h2>
@@ -85,7 +86,7 @@
       <li><strong>RDR2 only:</strong> YARGE uses the game's own Oodle library (<code>oo2core_*_win64.dll</code>) from the game folder. You don't need to do anything unless YARGE says it's missing; if it does, verify the game files in your launcher and reopen the install.</li>
     </ol>
     <figure>
-  <a class="shot" href="/yarge/img/explorer.webp"><img src="/yarge/img/explorer.webp" alt="The archive tree after an install is opened and the key bundle loaded, with a file selected and previewed." width="1600" height="900" loading="lazy" decoding="async"></a>
+  <a class="shot" href="/yarge/img/explorer.webp"><img src="/yarge/img/explorer.webp" alt="The archive tree after an install is opened and the key bundle loaded, with a vending machine model selected and previewed." width="1600" height="900" loading="lazy" decoding="async"></a>
 </figure>
 
     <h2 id="tour">Finding your way around</h2>
